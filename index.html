@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioSphere - Marine Biodiversity Platform | SIH 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__brand">
+                    <h1 class="header__title"> BioSphere</h1>
+                    <p class="header__subtitle">Marine Biodiversity Platform</p>
+                </div>
+                <div class="header__meta">
+                    
+                    <button class="btn btn--sm" id="themeToggle">Theme</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav__menu">
+                <button class="nav__item nav__item--active" data-section="dashboard">Dashboard</button>
+                <button class="nav__item" data-section="species">Species Database</button>
+                <button class="nav__item" data-section="water-quality">Water Quality</button>
+                <button class="nav__item" data-section="environmental">Environmental Data</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section section--active">
+                <div class="section__header">
+                    <h2 class="section__title">Dashboard Overview</h2>
+                    <p class="section__description">Comprehensive marine biodiversity insights and monitoring</p>
+                </div>
+
+                <!-- Metrics Cards -->
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-card__icon"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value" id="totalSpecies">9</div>
+                            <div class="metric-card__label">Species Catalogued</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-card__icon"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value" id="monitoringStations">5</div>
+                            <div class="metric-card__label">Monitoring Stations</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-card__icon"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value" id="dataPoints">1,247</div>
+                            <div class="metric-card__label">Data Points</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-card__icon"></div>
+                        <div class="metric-card__content">
+                            <div class="metric-card__value" id="conservationAlerts">3</div>
+                            <div class="metric-card__label">Conservation Alerts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3 class="chart-title">Species Distribution by Family</h3>
+                        <canvas id="speciesChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3 class="chart-title">Water Quality Monitoring Locations</h3>
+                        <div id="mapContainer" class="map-container">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <p>Interactive coastal monitoring map</p>
+                                <div class="map-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-dot legend-dot--good"></span>
+                                        <span>Good Quality</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot legend-dot--moderate"></span>
+                                        <span>Moderate Quality</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-dot legend-dot--poor"></span>
+                                        <span>Poor Quality</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container chart-container--full">
+                        <h3 class="chart-title">pH Tolerance Analysis by Species</h3>
+                        <canvas id="phChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Species Database Section -->
+            <section id="species" class="section">
+                <div class="section__header">
+                    <h2 class="section__title">Species Database</h2>
+                    <p class="section__description">Comprehensive marine species catalog with detailed information</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="familyFilter">Family</label>
+                        <select id="familyFilter" class="filter-select">
+                            <option value="">All Families</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="locationFilter">Location</label>
+                        <select id="locationFilter" class="filter-select">
+                            <option value="">All Locations</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="statusFilter">Conservation Status</label>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <input type="text" id="searchSpecies" class="filter-input" placeholder="Search species...">
+                    </div>
+                </div>
+
+                <!-- Species Grid -->
+                <div id="speciesGrid" class="species-grid"></div>
+            </section>
+
+            <!-- Water Quality Section -->
+            <section id="water-quality" class="section">
+                <div class="section__header">
+                    <h2 class="section__title">Water Quality Monitoring</h2>
+                    <p class="section__description">Real-time water quality data from coastal monitoring stations</p>
+                </div>
+
+                <div class="water-quality-grid" id="waterQualityGrid"></div>
+            </section>
+
+            <!-- Environmental Data Section -->
+            <section id="environmental" class="section">
+                <div class="section__header">
+                    <h2 class="section__title">Environmental Data Analysis</h2>
+                    <p class="section__description">Environmental parameters and species habitat correlations</p>
+                </div>
+
+                <div class="environmental-content">
+                    <div class="chart-container">
+                        <h3 class="chart-title">Species pH Tolerance Ranges</h3>
+                        <canvas id="environmentalChart"></canvas>
+                    </div>
+
+                    <div class="environmental-insights">
+                        <h3>Key Environmental Insights</h3>
+                        <div class="insight-cards">
+                            <div class="insight-card">
+                                <h4>pH Stability</h4>
+                                <p>All studied species show optimal pH tolerance between 8.0-8.3, indicating consistent alkaline water preferences.</p>
+                            </div>
+                            
+                            <div class="insight-card">
+                                <h4>Temperature Variations</h4>
+                                <p>Water temperatures range from 31.8Â°C to 34.2Â°C across monitoring stations, within optimal ranges for most species.</p>
+                            </div>
+                            
+                            <div class="insight-card">
+                                <h4>Salinity Levels</h4>
+                                <p>High chloride levels (16,500-17,850 mg/L) indicate normal marine salinity conditions across all locations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- AI ChatBot -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot__toggle" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+            <span class="chatbot__badge">BioBot</span>
+        </div>
+        
+        <div class="chatbot__container" id="chatbotContainer">
+            <div class="chatbot__header">
+                <div class="chatbot__title">
+                    <i class="fas fa-robot"></i>
+                    <span>BioBot Assistant</span>
+                </div>
+                <button class="chatbot__close" id="chatbotClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot__messages" id="chatbotMessages">
+                <div class="chatbot__message chatbot__message--bot">
+                    <div class="chatbot__avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chatbot__content">
+                        <p>Hello! I'm BioBot, your marine biodiversity assistant. I can help you with:</p>
+                        <ul>
+                            <li>Species information and identification</li>
+                            <li>Water quality analysis</li>
+                            <li>Environmental data interpretation</li>
+                            <li>Conservation insights</li>
+                        </ul>
+                        <p>What would you like to know about marine biodiversity?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot__quick-actions">
+                <button class="quick-action" data-question="What species are in the database?">
+                    Species Info
+                </button>
+                <button class="quick-action" data-question="How is the water quality?">
+                    Water Quality
+                </button>
+                <button class="quick-action" data-question="Tell me about pH levels">
+                    pH Analysis
+                </button>
+            </div>
+            
+            <div class="chatbot__input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything about marine biodiversity...">
+                <button id="chatbotSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
